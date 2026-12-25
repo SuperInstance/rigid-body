@@ -1,9 +1,9 @@
 [package]
 name = "rigid-body"
-version = "0.1.0"
-description = "A Rust library for Rigid Body"
+version = "0.2.0"
+description = "A 2D rigid box falling and bouncing on a floor, with impulse-based contacts"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/casey-digennaro/rigid-body"
+repository = "https://github.com/SuperInstance/rigid-body"
 edition = "2021"
 
 [dependencies]
