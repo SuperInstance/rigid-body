@@ -5,13 +5,27 @@ use std::f64::consts::PI;
 struct Vec2(f64, f64);
 
 impl Vec2 {
-    fn zero() -> Self { Vec2(0.0, 0.0) }
-    fn dot(&self, o: &Vec2) -> f64 { self.0 * o.0 + self.1 * o.1 }
-    fn cross(&self, o: &Vec2) -> f64 { self.0 * o.1 - self.1 * o.0 }
-    fn add(&self, o: &Vec2) -> Vec2 { Vec2(self.0 + o.0, self.1 + o.1) }
-    fn sub(&self, o: &Vec2) -> Vec2 { Vec2(self.0 - o.0, self.1 - o.1) }
-    fn scale(&self, s: f64) -> Vec2 { Vec2(self.0 * s, self.1 * s) }
-    fn len(&self) -> f64 { self.dot(self).sqrt() }
+    fn zero() -> Self {
+        Vec2(0.0, 0.0)
+    }
+    fn dot(&self, o: &Vec2) -> f64 {
+        self.0 * o.0 + self.1 * o.1
+    }
+    fn cross(&self, o: &Vec2) -> f64 {
+        self.0 * o.1 - self.1 * o.0
+    }
+    fn add(&self, o: &Vec2) -> Vec2 {
+        Vec2(self.0 + o.0, self.1 + o.1)
+    }
+    fn sub(&self, o: &Vec2) -> Vec2 {
+        Vec2(self.0 - o.0, self.1 - o.1)
+    }
+    fn scale(&self, s: f64) -> Vec2 {
+        Vec2(self.0 * s, self.1 * s)
+    }
+    fn len(&self) -> f64 {
+        self.dot(self).sqrt()
+    }
 }
 
 struct RigidBody {
@@ -43,10 +57,8 @@ impl RigidBody {
         let s = self.angle.sin();
         let hw = self.half_ext.0;
         let hh = self.half_ext.1;
-        let rot = |lx: f64, ly: f64| Vec2(
-            self.pos.0 + c * lx - s * ly,
-            self.pos.1 + s * lx + c * ly,
-        );
+        let rot =
+            |lx: f64, ly: f64| Vec2(self.pos.0 + c * lx - s * ly, self.pos.1 + s * lx + c * ly);
         [rot(-hw, -hh), rot(hw, -hh), rot(hw, hh), rot(-hw, hh)]
     }
 
@@ -71,7 +83,10 @@ impl RigidBody {
                 self.pos.1 += penetration;
                 // Impulse at contact
                 let normal = Vec2(0.0, 1.0);
-                let vel_at = self.vel.add(&Vec2(-self.ang_vel * (corner.1 - self.pos.1), self.ang_vel * (corner.0 - self.pos.0)));
+                let vel_at = self.vel.add(&Vec2(
+                    -self.ang_vel * (corner.1 - self.pos.1),
+                    self.ang_vel * (corner.0 - self.pos.0),
+                ));
                 let vn = vel_at.dot(&normal);
                 if vn < 0.0 {
                     let r = corner.sub(&self.pos);
@@ -94,8 +109,13 @@ fn main() {
         body.step(0.01);
         if step % 50 == 0 {
             let t = step as f64 * 0.01;
-            println!("t={t:.2}s  pos=({:.2},{:.2}) angle={:.2}° ang_vel={:.3}",
-                body.pos.0, body.pos.1, body.angle * 180.0 / PI, body.ang_vel);
+            println!(
+                "t={t:.2}s  pos=({:.2},{:.2}) angle={:.2}° ang_vel={:.3}",
+                body.pos.0,
+                body.pos.1,
+                body.angle * 180.0 / PI,
+                body.ang_vel
+            );
         }
     }
     println!("Rigid body simulation complete.");
