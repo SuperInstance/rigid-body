@@ -2,7 +2,7 @@
 name = "rigid-body"
 version = "0.2.0"
 description = "A 2D rigid box falling and bouncing on a floor, with impulse-based contacts"
-license = "MIT OR Apache-2.0"
+license = "MIT"
 repository = "https://github.com/SuperInstance/rigid-body"
 edition = "2021"
 
