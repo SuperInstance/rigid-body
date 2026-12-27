@@ -1,5 +1,6 @@
 //! A 2D box that falls under gravity and bounces on the floor `y = 0`.
 
+#![forbid(unsafe_code)]
 /// A 2D vector.
 #[derive(Debug, Clone, Copy, PartialEq)]
 // `len` is a length in space, not a number of items.
